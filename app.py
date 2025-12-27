@@ -55,9 +55,9 @@ if st.button("Extract Comments"):
             # 4. Download Button
             st.download_button(
                 label="Download TXT File",
-                data=output.getvalue(),
+                data=output.getvalue().encode('utf-8'),  # Convert to bytes
                 file_name=f"{safe_title}.txt",
-                mime="text/plain"
+                mime="application/octet-stream"  # Forces proper filename handling
             )
 
         except Exception as e:
